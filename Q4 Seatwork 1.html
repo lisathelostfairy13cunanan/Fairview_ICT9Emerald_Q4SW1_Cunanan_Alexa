@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+background-image:url("https://i.pinimg.com/736x/7d/0e/7b/7d0e7b98d2c2130195490bd793f869bc.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+.login-card{
+
+max-width:420px;
+margin:auto;
+margin-top:90px;
+padding:40px;
+background:rgba(250, 236, 184, 0.95);
+
+border-radius:18px;
+
+box-shadow:0 12px 25px rgba(0,0,0,0.35);
+
+text-align:center;
+
+}
+
+h1{
+font-weight:600;
+margin-bottom:25px;
+color:#5a4a00;
+}
+
+input{
+border-radius:25px;
+padding:10px;
+margin-bottom:18px;
+}
+
+.btn-login{
+background:#ffd54d;
+border:none;
+border-radius:20px;
+padding:8px 20px;
+}
+
+.btn-login:hover{
+background:#ffc107;
+}
+
+.btn-cancel{
+border-radius:20px;
+padding:8px 20px;
+}
+
+.checkbox-area{
+text-align:left;
+font-size:14px;
+margin-bottom:20px;
+}
+
+#result{
+margin-top:20px;
+font-weight:500;
+}
+
+.source{
+margin-top:25px;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+<h1>Login</h1>
+<label><b>Username</b></label>
+
+<input type="text" id="username" class="form-control" placeholder="Enter here">
+<label><b>Password</b></label>
+<input type="password" id="password" class="form-control" placeholder="Enter password">
+
+<div class="checkbox-area">
+<input type="checkbox" id="stay">
+<label for="stay"> stay logged in</label>
+
+<p style="font-size:12px;color:#6b5b00;">
+! your session will stay active on this device.
+</p>
+
+</div>
+<button class="btn btn-login" onclick="login()">Login</button>
+<button class="btn btn-light btn-cancel" onclick="cancel()">Cancel</button>
+
+<p id="result"></p>
+<p style="margin-top:15px">
+<a href="#">Forgot username / password?</a>
+</p>
+
+</div>
+<script>
+
+function showInstructions(){
+console.log("Instructions toggled");
+}
+
+function login(){
+let correctUser = "sirrennthegoat";
+let correctPass = "elgato67";
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+let message;
+
+if(username === correctUser && password === correctPass){
+message = "Access Granted. Welcome " + username + "!";
+window.alert(message);
+}
+
+else{
+message = "Access Denied. Incorrect username or password.";
+window.alert(message);
+}
+
+document.getElementById("result").innerHTML = message;
+}
+
+function cancel(){
+document.getElementById("username").value = "";
+document.getElementById("password").value = "";
+document.getElementById("result").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
